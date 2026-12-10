@@ -8,11 +8,19 @@ load_dotenv()
 
 app = FastAPI(title="ClickAFix Backend API")
 
-allowed_origins = [
-    origin.strip()
-    for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
+default_origins = [
+    "https://click-a-fix-three.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+extra_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
     if origin.strip()
 ]
+
+allowed_origins = list(dict.fromkeys(default_origins + extra_origins))
 
 app.add_middleware(
     CORSMiddleware,
