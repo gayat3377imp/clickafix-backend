@@ -11,6 +11,7 @@ app = FastAPI(title="ClickAFix Backend API")
 default_origins = [
     "https://click-a-fix-three.vercel.app",
     "https://click-a-fixx-xm91.vercel.app",
+    "https://click-a-fixx-xm9l.vercel.app",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
